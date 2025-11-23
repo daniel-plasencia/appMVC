@@ -15,42 +15,26 @@ public class TareaControlador {
         this.servicio = servicio;
     }
 
-    // 1. Si entran a la raíz, redirigir a /tareas
     @GetMapping("/")
     public String home() {
         return "redirect:/tareas";
     }
 
-    // 2. ACTUALIZADO: Ahora ponemos la ruta completa aquí
     @GetMapping("/tareas")
     public String listar(Model model) {
         model.addAttribute("listaTareas", servicio.buscarTareas());
+        // Necesitamos pasar un objeto vacío para el formulario del modal
+        model.addAttribute("tarea", new Tarea());
         return "index";
     }
 
-    // 3. ACTUALIZADO: Ruta completa
-    @GetMapping("/tareas/nueva")
-    public String mostrarFormulario(Model model) {
-        model.addAttribute("tarea", new Tarea());
-        return "formulario";
-    }
-
-    // 4. ACTUALIZADO: Ruta completa
+    // Guardar sirve tanto para Crear como para Editar
     @PostMapping("/tareas/guardar")
     public String guardar(@ModelAttribute Tarea tarea) {
         servicio.guardarTarea(tarea);
         return "redirect:/tareas";
     }
 
-    // 5. ACTUALIZADO: Ruta completa
-    @GetMapping("/tareas/editar/{id}")
-    public String editar(@PathVariable Integer id, Model model) {
-        Tarea tarea = servicio.buscarPorId(id);
-        model.addAttribute("tarea", tarea);
-        return "formulario";
-    }
-
-    // 6. ACTUALIZADO: Ruta completa
     @GetMapping("/tareas/eliminar/{id}")
     public String eliminar(@PathVariable Integer id) {
         servicio.eliminarTarea(id);
